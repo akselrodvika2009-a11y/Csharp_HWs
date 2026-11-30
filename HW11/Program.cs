@@ -5,6 +5,7 @@ class Program
 {
     static void Main()
     {
+        // Задача 1
         Player player = new Player();
         player.Name = "Hero";
 
@@ -28,6 +29,7 @@ class Program
 
         Console.WriteLine();
 
+        // Задача 2
         DamageProcessor processor = new DamageProcessor();
         processor.AddModifier(dmg => dmg * 2.0f);
         processor.AddModifier(dmg => dmg - 10.0f);
@@ -43,6 +45,7 @@ class Program
 
         Console.WriteLine();
 
+        // Задача 3
         EventBus bus = new EventBus();
 
         bus.Subscribe("EnemyKilled", LogSystem);
@@ -76,7 +79,7 @@ class Program
 
 class Player
 {
-    public string Name;
+    public string Name = "";
     public int Kills;
     public int Gold;
 
