@@ -124,11 +124,96 @@ namespace HW11
             _size++;
         }
 
+        public void Insert(int index, T element)
+        {
+            if (index < 0 || index > _size)
+            {
+                throw new IndexOutOfRangeException();
+            }
+
+            if (_size == _capacity)
+            {
+                Reallocate();
+            }
+
+            for (int i = _size; i > index; i--)
+            {
+                _buffer[i] = _buffer[i - 1];
+            }
+
+            _buffer[index] = element;
+            _size++;
+        }
+
+        public void Erase(int index)
+        {
+            if (index < 0 || index >= _size)
+            {
+                throw new IndexOutOfRangeException();
+            }
+
+            for (int i = index; i < _size - 1; i++)
+            {
+                _buffer[i] = _buffer[i + 1];
+            }
+
+            _size--;
+            _buffer[_size] = default!;
+        }
+
+        public int IndexOf(T element)
+        {
+            for (int i = 0; i < _size; i++)
+            {
+                if (_buffer[i] == null && element == null)
+                {
+                    return i;
+                }
+
+                if (_buffer[i] != null && _buffer[i]!.Equals(element))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        public bool Contains(T element)
+        {
+            return IndexOf(element) != -1;
+        }
+
         public void Clear()
         {
             _size = 0;
             _capacity = 4;
             _buffer = new T[_capacity];
+        }
+
+        public void Reverse()
+        {
+            for (int i = 0; i < _size / 2; i++)
+            {
+                T temp = _buffer[i];
+                _buffer[i] = _buffer[_size - 1 - i];
+                _buffer[_size - 1 - i] = temp;
+            }
+        }
+
+        public MyList<T> Filter(Predicate<T> condition)
+        {
+            MyList<T> result = new MyList<T>();
+
+            for (int i = 0; i < _size; i++)
+            {
+                if (condition(_buffer[i]))
+                {
+                    result.Add(_buffer[i]);
+                }
+            }
+
+            return result;
         }
     }
 }
